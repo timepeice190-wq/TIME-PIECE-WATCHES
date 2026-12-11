@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="collection.html">Collection</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="collection.html" onclick="showGender('Men')">Men</a>
+      <a href="collection.html" onclick="showGender('Women')">Women</a>
+      <span class="cart">Bag (<span id="cart-count">0</span>)</span>
+    </nav>
+  </header> 
+  <section class="collection" id="collection">
+    <div class="section-title">
+      <div class="eyebrow">THE ART OF TIME</div>
+      <h2>Our Watch Collection</h2>
+      <p>Find the perfect timepiece for your style.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="All">All Watches</button>
+        <button class="filter-btn" data-filter="Luxury">Luxury</button>
+        <button class="filter-btn" data-filter="Sport">Sport</button>
+        <button class="filter-btn" data-filter="Classic">Classic</button>
+      </div>
+
+      <input
+        type="search"
+        id="search"
+        placeholder="Search watches..."
+        aria-label="Search watches"
+      >
+    </div>
+
+    <div class="watch-grid" id="watch-grid"></div>
+  </section>
+
+ <script>
+     const watches = [
+      {
+        id: 1,
+        name: "Royal Gold",
+        category: "Luxury",
+        gender: "man",
+        price: 1250,
+        description: "Elegant gold-tone design for special occasions.",
+        image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 2,
+        name: "Midnight Black",
+        category: "Classic",
+        gender: "women",
+        price: 780,
+        description: "Minimalist styling with a sophisticated finish.",
+        image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 3,
+        name: "Ocean Diver",
+        category: "Sport",
+        gender: "man",
+        price: 950,
+        description: "A bold, sporty look inspired by the ocean.",
+        image: "https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 4,
+        name: "Silver Heritage",
+        category: "Classic",
+        gender: "women",
+        price: 620,
+        description: "Timeless silver styling for everyday wear.",
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 5,
+        name: "Executive Gold",
+        category: "Luxury",
+        gender: "man",
+        price: 1850,
+        description: "A refined statement piece with premium appeal.",
+        image: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 6,
+        name: "Active Chrono",
+        category: "Sport",
+        gender: "women",
+        price: 540,
+        description: "Dynamic styling for an active lifestyle.",
+        image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=80"
+      },
+       {
+        id: 7,
+        name: "golden prestige",
+        category: "luxury",
+        gender: "man",
+        price: 770,
+        description: "An elegant timepiece with a refined finish.",
+        image: "https://images.unsplash.com/photo-1526045431048-f857369baa09?auto=format&fit=crop&w=800&q=80"
+       },
+       {
+        id: 8,
+       name: "Royal Blue",
+       category: "Luxury",
+       gender: "women",
+       price: 1450,
+       description: "Premium blue dial with an elegant stainless steel finish.",
+       image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80"
+        },
+{
+  id: 9,
+  name: "Silver Moon",
+  category: "Classic",
+  gender: "man",
+  price: 680,
+  description: "A timeless silver watch designed for everyday elegance.",
+  image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 10,
+  name: "Ocean Master",
+  category: "Sport",
+  gender: "women",
+  price: 990,
+  description: "Sporty design inspired by deep blue ocean adventures.",
+  image: "https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 11,
+  name: "Golden Classic",
+  category: "Luxury",
+  gender: "man",
+  price: 1750,
+  description: "A sophisticated gold-tone timepiece for special occasions.",
+  image: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 12,
+  name: "Urban Black",
+  category: "Classic",
+  gender: "women",
+  price: 720,
+  description: "Minimal black styling with a clean, modern appearance.",
+  image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 13,
+  name: "Sport Chronograph",
+  category: "Sport",
+  gender: "man",
+  price: 560,
+  description: "A dynamic timepiece for an active lifestyle.",
+  image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 14,
+  name: "Prestige Gold",
+  category: "Luxury",
+  gender: "women",
+  price: 1890,
+  description: "A bold luxury watch with a refined golden finish.",
+  image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 15,
+  name: "Silver Edge",
+  category: "Classic",
+  gender: "man",
+  price: 640,
+  description: "Elegant silver styling for business and casual wear.",
+  image: "https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 16,
+  name: "Racing Time",
+  category: "Sport",
+  gender: "women",
+  price: 850,
+  description: "A sporty statement watch with a bold design.",
+  image: "https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 17,
+  name: "Midnight Steel",
+  category: "Luxury",
+  gender: "man",
+  price: 1320,
+  description: "Dark styling and polished details for a premium look.",
+  image: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 18,
+  name: "Heritage Brown",
+  category: "Classic",
+  gender: "women",
+  price: 590,
+  description: "A traditional design with warm, timeless character.",
+  image: "https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 19,
+  name: "Adventure Pro",
+  category: "Sport",
+  gender: "man",
+  price: 780,
+  description: "A rugged-inspired design for everyday adventures.",
+  image: "https://images.unsplash.com/photo-1510017803434-a899398421b3?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 20,
+  name: "Diamond Elegance",
+  category: "Luxury",
+  gender: "women",
+  price: 2150,
+  description: "An elegant statement piece with a refined appearance.",
+  image: "https://images.unsplash.com/photo-1548171915-e79a380a2a4b?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 21,
+  name: "Minimal White",
+  category: "Classic",
+  gender: "man",
+  price: 490,
+  description: "A clean and understated watch for everyday style.",
+  image: "https://images.unsplash.com/photo-1495856458515-0637185db551?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 22,
+  name: "Black Racer",
+  category: "Sport",
+  gender: "women",
+  price: 920,
+  description: "A bold dark timepiece with a sporty personality.",
+  image: "https://images.unsplash.com/photo-1506193095-80bc749473f2?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 23,
+  name: "Executive Silver",
+  category: "Luxury",
+  gender: "man",
+  price: 1580,
+  description: "Sophisticated styling suited to formal occasions.",
+  image: "https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 24,
+  name: "Diamond Black",
+  category: "Luxury",
+  gender: "women",
+  price: 2100,
+  description: "A sophisticated dark timepiece.",
+  image: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 25,
+  name: "Silver Motion",
+  category: "Sport",
+  gender: "man",
+  price: 750,
+  description: "A bold watch for everyday adventures.",
+  image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 26,
+  name: "Classic Black",
+  category: "Classic",
+  gender: "women",
+  price: 590,
+  description: "Minimal styling for every occasion.",
+  image: "https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 27,
+  name: "Executive Gold",
+  category: "Luxury",
+  gender: "man",
+  price: 1850,
+  description: "Elegant styling with a premium finish.",
+  image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 28,
+  name: "Urban Silver",
+  category: "Classic",
+  gender: "women",
+  price: 680,
+  description: "A clean and contemporary timepiece.",
+  image: "https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 29,
+  name: "Adventure Chrono",
+  category: "Sport",
+  gender: "man",
+  price: 820,
+  description: "Sport-inspired design for active days.",
+  image: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 30,
+  name: "Royal Edition",
+  category: "Luxury",
+  gender: "women",
+  price: 1950,
+  description: "A statement watch with timeless appeal.",
+  image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80"
+},
+{
+  id: 31,
+  name: "Modern Sport",
+  category: "Sport",
+  gender: "man",
+  price: 640,
+  description: "Versatile styling for daily wear.",
+  image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
+}
+]
+  let activeFilter = "All";
+   let activeGender = "All";
+   let cartCount = 0;
+
+    const grid = document.getElementById("watch-grid");
+    const search = document.getElementById("search");
+
+    function renderWatches() {
+      const term = search.value.toLowerCase();
+
+      const filtered = watches.filter(watch => {
+        const matchesCategory =
+          activeFilter === "All" || watch.category === activeFilter;
+
+        const matchesSearch =
+          watch.name.toLowerCase().includes(term) ||
+          watch.category.toLowerCase().includes(term);
+
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p class="empty">No watches found. Try another search.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(watch => `
+        <article class="watch-card">
+          <div class="watch-image">
+            <img
+              src="${watch.image}"
+              alt="${watch.name} watch"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="watch-info">
+            <span class="category">${watch.category}</span>
+            <h3>${watch.name}</h3>
+            <p class="description">${watch.description}</p>
+
+            <div class="watch-bottom">
+              <span class="price">$${watch.price.toLocaleString("en-US")}</span>
+              <button
+                class="add-btn"
+                onclick="addToCart(${watch.id})"
+              >+ Add to Bag</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const watch = watches.find(item => item.id === id);
+
+      if (!watch) return;
+
+      cartCount++;
+      document.getElementById("cart-count").textContent = cartCount;
+
+      alert(watch.name + " added to your bag!");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+          btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        renderWatches();
+      });
+    });
+
+    search.addEventListener("input", renderWatches);
+
+    renderWatches();
+  </script>
+
+</body>
+</html>

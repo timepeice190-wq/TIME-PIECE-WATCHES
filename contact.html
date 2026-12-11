@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | TIMEPIECE</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* TIMEPIECE contact page */
+    * { box-sizing: border-box; }
+
+    body.contact-page {
+      margin: 0;
+      color: #292722;
+      background: #f7f6f2;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .contact-hero {
+      min-height: 330px;
+      padding: 78px 7%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      background:
+        linear-gradient(rgba(16, 16, 15, .82), rgba(16, 16, 15, .88)),
+        radial-gradient(circle at 50% 20%, #766344, #171715 65%);
+    }
+
+    .contact-eyebrow {
+      color: #d1b477;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .contact-hero h1 {
+      margin: 17px 0 13px;
+      font-family: Georgia, serif;
+      font-size: clamp(38px, 6vw, 62px);
+      font-weight: normal;
+    }
+
+    .contact-hero p {
+      max-width: 650px;
+      margin: 0;
+      color: #e0ddd6;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .contact-wrap {
+      width: min(1120px, 90%);
+      margin: -38px auto 0;
+      position: relative;
+      z-index: 1;
+      padding-bottom: 75px;
+    }
+
+    .contact-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .info-card {
+      min-height: 165px;
+      padding: 27px 22px;
+      text-align: center;
+      background: #fff;
+      border: 1px solid #e8e1d4;
+      box-shadow: 0 9px 25px rgba(0,0,0,.05);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 30px rgba(0,0,0,.1);
+    }
+
+    .info-icon {
+      width: 43px;
+      height: 43px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      color: #9d7c43;
+      background: #f4efe5;
+      border-radius: 50%;
+      font-size: 19px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 9px;
+      color: #292722;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: normal;
+    }
+
+    .info-card p, .info-card a {
+      margin: 0;
+      color: #77736c;
+      font-size: 14px;
+      line-height: 1.7;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .info-card a:hover { color: #9d7c43; }
+
+    .contact-main {
+      display: grid;
+      grid-template-columns: .85fr 1.3fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .contact-side {
+      padding: 38px 32px;
+      color: #fff;
+      background: #25231f;
+    }
+
+    .contact-side .small-label {
+      color: #d1b477;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .contact-side h2 {
+      margin: 14px 0;
+      font-family: Georgia, serif;
+      font-size: 32px;
+      font-weight: normal;
+      line-height: 1.25;
+    }
+
+    .contact-side > p {
+      color: #d2cec5;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .side-detail {
+      margin-top: 27px;
+      padding-top: 19px;
+      border-top: 1px solid rgba(255,255,255,.15);
+    }
+
+    .side-detail strong {
+      display: block;
+      margin-bottom: 7px;
+      color: #d1b477;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .side-detail span {
+      color: #e2dfd8;
+      font-size: 14px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .side-detail a {
+      color: #e2dfd8;
+      text-decoration: none;
+    }
+
+    .side-detail a:hover { color: #d1b477; }
+
+    .contact-form-box {
+      padding: 38px;
+      background: #fff;
+      border: 1px solid #e9e4da;
+      box-shadow: 0 10px 30px rgba(0,0,0,.045);
+    }
+
+    .contact-form-box h2 {
+      margin: 0 0 8px;
+      color: #292722;
+      font-family: Georgia, serif;
+      font-size: 30px;
+      font-weight: normal;
+    }
+
+    .form-intro {
+      margin: 0 0 25px;
+      color: #77736c;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .form-group { margin-bottom: 17px; }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #39362f;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 14px;
+      color: #292722;
+      background: #fbfaf8;
+      border: 1px solid #dedbd3;
+      border-radius: 0;
+      outline: none;
+      font: inherit;
+      font-size: 14px;
+      transition: border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #b18d50;
+      box-shadow: 0 0 0 3px rgba(177,141,80,.12);
+    }
+
+    .form-group textarea {
+      min-height: 135px;
+      resize: vertical;
+    }
+
+    .contact-submit {
+      width: 100%;
+      padding: 15px 20px;
+      color: #fff;
+      background: #292722;
+      border: 1px solid #292722;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      transition: all .3s ease;
+    }
+
+    .contact-submit:hover {
+      color: #292722;
+      background: #d1b477;
+      border-color: #d1b477;
+      transform: translateY(-2px);
+    }
+
+    .form-note {
+      margin: 13px 0 0;
+      color: #89857d;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .faq-section {
+      padding: 70px 7%;
+      background: #eeece6;
+    }
+
+    .faq-inner {
+      width: min(850px, 100%);
+      margin: auto;
+    }
+
+    .faq-heading { text-align: center; }
+
+    .faq-heading span {
+      color: #a7864f;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .faq-heading h2 {
+      margin: 12px 0 30px;
+      color: #292722;
+      font-family: Georgia, serif;
+      font-size: clamp(30px, 4vw, 40px);
+      font-weight: normal;
+    }
+
+    .faq-item {
+      margin-bottom: 12px;
+      background: #fff;
+      border: 1px solid #e4dfd4;
+    }
+
+    .faq-item summary {
+      padding: 19px 22px;
+      color: #302d27;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      line-height: 1.5;
+      list-style-position: inside;
+    }
+
+    .faq-item summary:hover { color: #9d7c43; }
+
+    .faq-item p {
+      margin: 0;
+      padding: 0 22px 20px;
+      color: #706c64;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .contact-bottom {
+      padding: 58px 7%;
+      color: #fff;
+      text-align: center;
+      background: #24221e;
+    }
+
+    .contact-bottom h2 {
+      margin: 0 0 12px;
+      font-family: Georgia, serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: normal;
+    }
+
+    .contact-bottom p {
+      max-width: 620px;
+      margin: auto;
+      color: #d5d0c6;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 800px) {
+      .contact-info-grid { grid-template-columns: 1fr; }
+      .contact-main { grid-template-columns: 1fr; }
+      .contact-wrap { margin-top: -25px; }
+    }
+
+    @media (max-width: 560px) {
+      .contact-hero { min-height: 290px; padding: 60px 6%; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .contact-form-box, .contact-side { padding: 27px 22px; }
+      .faq-section { padding: 55px 6%; }
+    }
+  </style>
+</head>
+
+<body class="contact-page">
+  <header>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="collection.html">Collection</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="collection.html" onclick="showGender('Men')">Men</a>
+      <a href="collection.html" onclick="showGender('Women')">Women</a>
+      <span class="cart">Bag (<span id="cart-count">0</span>)</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="contact-hero">
+      <div class="contact-eyebrow">WE'RE HERE TO HELP</div>
+      <h1>Let's Talk Time</h1>
+      <p>
+        Have a question about a watch, your order or our collection?
+        Get in touch with TIMEPIECE. We'd be happy to hear from you.
+      </p>
+    </section>
+
+    <div class="contact-wrap">
+      <section class="contact-info-grid" aria-label="Contact information">
+        <article class="info-card">
+          <div class="info-icon">✉</div>
+          <h3>Email Us</h3>
+          <p><a href="mailto:afzljabar234@gmail.com">afzljabar234@gmail.com</a></p>
+        </article>
+
+        <article class="info-card">
+          <div class="info-icon">☎</div>
+          <h3>Call Us</h3>
+          <p><a href="tel:+923001234567">+92 300 1234567</a></p>
+        </article>
+
+        <article class="info-card">
+          <div class="info-icon">◷</div>
+          <h3>Customer Support</h3>
+          <p>For product questions, orders and general enquiries.</p>
+        </article>
+      </section>
+
+      <section class="contact-main">
+        <aside class="contact-side">
+          <div class="small-label">GET IN TOUCH</div>
+          <h2>We'd Love to Hear From You</h2>
+          <p>
+            Every great experience begins with a conversation.
+            Whether you need help choosing a timepiece or have a
+            question about our store, feel free to contact us.
+          </p>
+
+          <div class="side-detail">
+            <strong>EMAIL ADDRESS</strong>
+            <span><a href="mailto:afzljabar234@gmail.com">afzljabar234@gmail.com</a></span>
+          </div>
+
+          <div class="side-detail">
+            <strong>PHONE NUMBER</strong>
+            <span><a href="tel:+923001234567">+92 300 1234567</a></span>
+          </div>
+
+          <div class="side-detail">
+            <strong>OUR PROMISE</strong>
+            <span>Helpful communication and a welcoming shopping experience.</span>
+          </div>
+        </aside>
+
+        <div class="contact-form-box">
+          <h2>Send Us a Message</h2>
+          <p class="form-intro">
+            Fill in the details below and tell us how we can help.
+            Please provide a valid email so we can respond.
+          </p>
+
+          <form action="mailto:afzljabar234@gmail.com" method="post" enctype="text/plain">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customer-name">Your Name</label>
+                <input id="customer-name" type="text" name="Name"
+                       placeholder="Enter your full name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="customer-email">Email Address</label>
+                <input id="customer-email" type="email" name="Email"
+                       placeholder="example@email.com" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customer-phone">Phone Number (Optional)</label>
+                <input id="customer-phone" type="tel" name="Phone"
+                       placeholder="+92 3XX XXXXXXX">
+              </div>
+
+              <div class="form-group">
+                <label for="enquiry-type">Enquiry Type</label>
+                <select id="enquiry-type" name="Enquiry Type" required>
+                  <option value="" disabled selected>Select a subject</option>
+                  <option>Product Information</option>
+                  <option>Order Enquiry</option>
+                  <option>Men's Watches</option>
+                  <option>Women's Watches</option>
+                  <option>Returns or Exchange</option>
+                  <option>Other Question</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="customer-message">Your Message</label>
+              <textarea id="customer-message" name="Message"
+                        placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <button class="contact-submit" type="submit">SEND MESSAGE</button>
+            <p class="form-note">
+              This form uses your device's default email application to
+              prepare a message. It does not submit to an online database.
+            </p>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <section class="faq-section">
+      <div class="faq-inner">
+        <div class="faq-heading">
+          <span>HELP & INFORMATION</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <details class="faq-item">
+          <summary>How can I ask about a particular watch?</summary>
+          <p>
+            Send us a message with the watch name or a description of
+            the design you are interested in. You can also contact us
+            directly by email or phone.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I get help choosing a watch?</summary>
+          <p>
+            Yes. Tell us whether you are looking for a classic,
+            luxury, sport or everyday style, and we can help with
+            your enquiry.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I contact TIMEPIECE about an order?</summary>
+          <p>
+            Use the contact form and select "Order Enquiry". Include
+            your order details in the message so your question is clear.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How can I reach customer support?</summary>
+          <p>
+            You can email us at afzljabar234@gmail.com or call
+            +92 300 1234567.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section class="contact-bottom">
+      <h2>Your Next Favourite Watch Awaits</h2>
+      <p>
+        Explore the TIMEPIECE collection and discover a design that
+        matches your personality. Thank you for choosing TIMEPIECE.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contact-details">
+      <p>
+        📧 Email:
+        <a href="mailto:afzljabar234@gmail.com">afzljabar234@gmail.com</a>
+      </p>
+      <p>
+        📞 Phone:
+        <a href="tel:+923001234567">+92 300 1234567</a>
+      </p>
+    </div>
+    <p>© 2026 TIMEPIECE. All rights reserved.</p>
+    <p style="margin-top: 10px;">Crafted for those who value time.</p>
+  </footer>
+</body>
+</html>

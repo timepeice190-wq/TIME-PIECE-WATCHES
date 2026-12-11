@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | TIMEPIECE</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* About page styles */
+    .about-page {
+      color: #252525;
+      background: #f8f7f4;
+      font-family: Arial, sans-serif;
+    }
+
+    .about-hero {
+      min-height: 390px;
+      padding: 90px 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(135deg, #171717, #38332b);
+    }
+
+    .about-hero .eyebrow,
+    .section-label {
+      color: #c6a66b;
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .about-hero h1 {
+      margin: 18px 0;
+      font-family: Georgia, serif;
+      font-size: clamp(38px, 6vw, 66px);
+      font-weight: normal;
+    }
+
+    .about-hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      color: #e3e0da;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .about-section {
+      max-width: 1120px;
+      margin: auto;
+      padding: 75px 7%;
+    }
+
+    .about-section h2 {
+      margin: 12px 0 20px;
+      color: #222;
+      font-family: Georgia, serif;
+      font-size: clamp(29px, 4vw, 42px);
+      font-weight: normal;
+    }
+
+    .about-section p {
+      color: #666;
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .story-panel {
+      min-height: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px;
+      color: #e8d8b8;
+      text-align: center;
+      background: linear-gradient(145deg, #252525, #514535);
+      border-radius: 4px;
+    }
+
+    .story-panel span {
+      font-family: Georgia, serif;
+      font-size: clamp(30px, 4vw, 48px);
+      letter-spacing: 3px;
+    }
+
+    .purpose-section {
+      max-width: none;
+      background: #eeece7;
+    }
+
+    .purpose-grid {
+      max-width: 1000px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .purpose-card {
+      padding: 35px;
+      background: #fff;
+      border: 1px solid #e6e1d7;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .purpose-card:hover,
+    .value-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 14px 30px rgba(0,0,0,.09);
+    }
+
+    .purpose-card h3,
+    .value-card h3 {
+      margin-top: 0;
+      color: #29251f;
+      font-family: Georgia, serif;
+      font-size: 24px;
+      font-weight: normal;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 35px;
+    }
+
+    .value-card {
+      padding: 28px 23px;
+      background: #fff;
+      border: 1px solid #e9e5dc;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .value-number {
+      display: block;
+      margin-bottom: 18px;
+      color: #b18d50;
+      font-family: Georgia, serif;
+      font-size: 30px;
+    }
+
+    .collections-section {
+      max-width: none;
+      text-align: center;
+      background: #eeece7;
+    }
+
+    .collections-inner {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .collection-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .collection-tags span {
+      padding: 13px 22px;
+      color: #39342c;
+      background: #fff;
+      border: 1px solid #d9c9aa;
+      letter-spacing: 1px;
+      transition: all .25s ease;
+    }
+
+    .collection-tags span:hover {
+      color: #fff;
+      background: #29251f;
+      border-color: #29251f;
+      transform: translateY(-4px);
+    }
+
+    .about-cta {
+      padding: 75px 8%;
+      color: #fff;
+      text-align: center;
+      background: #24221e;
+    }
+
+    .about-cta h2 {
+      margin: 0 0 15px;
+      font-family: Georgia, serif;
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: normal;
+    }
+
+    .about-cta p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      color: #d7d2c9;
+      line-height: 1.8;
+    }
+
+    .about-button {
+      display: inline-block;
+      padding: 14px 30px;
+      color: #24221e;
+      background: #c6a66b;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: all .3s ease;
+    }
+
+    .about-button:hover {
+      color: #fff;
+      background: #9c7b45;
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 750px) {
+      .about-hero {
+        min-height: 330px;
+        padding: 65px 7%;
+      }
+
+      .story-grid,
+      .purpose-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-section {
+        padding: 55px 7%;
+      }
+
+      .story-panel {
+        min-height: 230px;
+      }
+    }
+  </style>
+</head>
+
+<body class="about-page">
+  <header>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="collection.html">Collection</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="collection.html" onclick="showGender('Men')">Men</a>
+      <a href="collection.html" onclick="showGender('Women')">Women</a>
+      <span class="cart">Bag (<span id="cart-count">0</span>)</span>
+    </nav>
+  </header>
+
+  <main>
+    <!-- About page introduction -->
+    <section class="about-hero">
+      <div class="eyebrow">THE STORY OF TIMEPIECE</div>
+      <h1>Time Is Your Signature</h1>
+      <p>
+        Discover a world where timeless design meets personal style.
+        TIMEPIECE brings together watches for the moments that matter
+        and the people who make every moment special.
+      </p>
+    </section>
+
+    <!-- Brand story -->
+    <section class="about-section">
+      <div class="story-grid">
+        <div>
+          <div class="section-label">WHO WE ARE</div>
+          <h2>Our Brand Story</h2>
+          <p>
+            At TIMEPIECE, we believe a watch is much more than an
+            instrument for telling time. It is a reflection of
+            personality, confidence and individual taste. It can
+            complete an outfit, mark a special achievement and become
+            part of the memories we create every day.
+          </p>
+          <p>
+            Our watch collection is brought together for people who
+            appreciate thoughtful design, elegant details and a style
+            that feels truly their own. From everyday looks to special
+            occasions, we aim to make choosing a watch an enjoyable
+            experience.
+          </p>
+          <p>
+            TIMEPIECE celebrates the connection between personal style
+            and every second that makes life meaningful.
+          </p>
+        </div>
+
+        <div class="story-panel">
+          <span>TIMEPIECE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission and vision -->
+    <section class="about-section purpose-section">
+      <div class="purpose-grid">
+        <article class="purpose-card">
+          <div class="section-label">OUR PURPOSE</div>
+          <h3>Our Mission</h3>
+          <p>
+            Our mission is to bring together stylish and versatile
+            watches that help people express themselves with confidence.
+            We want every customer to find a timepiece that matches
+            their personality, preferences and lifestyle.
+          </p>
+        </article>
+
+        <article class="purpose-card">
+          <div class="section-label">OUR DIRECTION</div>
+          <h3>Our Vision</h3>
+          <p>
+            Our vision is to build a watch collection store known for
+            its elegant presentation, variety of styles and welcoming
+            shopping experience. We aim to make timeless style
+            accessible to people with different tastes.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Brand philosophy -->
+    <section class="about-section">
+      <div class="section-label">WHAT WE BELIEVE</div>
+      <h2>More Than a Way to Tell Time</h2>
+      <p>
+        Every moment has a meaning, and every person has a style.
+        A watch can remind us of an important milestone, accompany us
+        through a busy day or become a thoughtful gift for someone
+        special. That is why we believe choosing a watch should be
+        about more than appearance. It should feel personal.
+      </p>
+      <p>
+        At TIMEPIECE, our philosophy is simple: celebrate individuality,
+        appreciate the details and make every moment count.
+      </p>
+    </section>
+
+    <!-- Brand values -->
+    <section class="about-section purpose-section">
+      <div style="max-width:1000px; margin:auto;">
+        <div class="section-label">THE TIMEPIECE DIFFERENCE</div>
+        <h2>What Matters to Us</h2>
+        <p>
+          The experience behind a collection matters just as much as
+          the watches themselves. These are the values that guide our
+          store and the way we present our collection.
+        </p>
+
+        <div class="values-grid">
+          <article class="value-card">
+            <span class="value-number">01</span>
+            <h3>Style & Elegance</h3>
+            <p>
+              We appreciate designs that bring together beauty,
+              simplicity and a confident sense of style.
+            </p>
+          </article>
+
+          <article class="value-card">
+            <span class="value-number">02</span>
+            <h3>Variety & Choice</h3>
+            <p>
+              We bring different looks and designs together so
+              customers can explore a style that suits them.
+            </p>
+          </article>
+
+          <article class="value-card">
+            <span class="value-number">03</span>
+            <h3>Customer Experience</h3>
+            <p>
+              We believe browsing, discovering and choosing a watch
+              should feel simple, enjoyable and welcoming.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Watch categories -->
+    <section class="about-section collections-section">
+      <div class="collections-inner">
+        <div class="section-label">FIND YOUR STYLE</div>
+        <h2>Explore Our Collections</h2>
+        <p>
+          Every style tells a different story. Explore a range of
+          designs and discover the timepiece that feels right for you.
+        </p>
+
+        <div class="collection-tags">
+          <span>MEN'S WATCHES</span>
+          <span>WOMEN'S WATCHES</span>
+          <span>LUXURY STYLE</span>
+          <span>CLASSIC DESIGN</span>
+          <span>SPORT STYLE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final call to action -->
+    <section class="about-cta">
+      <h2>Find the Watch That Defines You</h2>
+      <p>
+        Your style is unique, and your timepiece should be too.
+        Explore the TIMEPIECE collection and find a design for
+        your next special moment.
+      </p>
+      <a href="collection.html" class="about-button">EXPLORE COLLECTION</a>
+    </section>
+  </main>
+</body>
+</html>
